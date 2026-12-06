@@ -15,7 +15,7 @@ The default design has three grades, 20 predictors and seven quantiles ranging f
 
 ## Requirements
 
-Place `pm2_5.R` and `simulation_v1_f.stan` in the R working directory. The script compiles the Stan model at startup, so a working RStan C++ toolchain is required.
+Place `pm2_5.R` and `simulation_v1_f.stan` in the R working directory. The script compiles the Stan model at startup, so a working RStan C++ toolchain is required. 
 
 ```r
 install.packages(c("tidyverse", "MASS", "rqPen", "rstan", "devtools"))
@@ -42,6 +42,6 @@ The full study runs 200 replications per setting. It varies sample size (1,000, 
 
 Before running `Rscript pm2_5.R`, update the final plotting example to read `sim_N_200_train_test.rds`. The current example looks for `sim_N_200_test.rds`.
 
-Results include empirical calibration, mean quantile check loss and variable-selection rates. Calibration is the fraction of responses at or below the estimated quantile. For example, at `tau = 0.90`, the target fraction is 0.90.
+Results include empirical calibration, mean quantile check loss and variable-selection rates. Calibration is the fraction of responses at or below the estimated quantile. For example, at `tau = 0.90`, the target fraction is 0.90. See plots for an example of test check loss and test calibration under different settings considered.
 
 **Interpreting the test split.** The default split assigns 80% of students to training and 20% to testing. Stan fits each split using that split's observed outcomes, and QRSubsets repeats subset selection on the test split. The rqPen coefficients come from training, but its test predictions use student intercepts estimated from test outcomes. These details matter when interpreting the reported test metrics.
