@@ -38,10 +38,8 @@ subset(one$selection, grade == 1)
 
 ## Full study and outputs
 
-The full study runs 200 replications per setting. It varies sample size (1,000, 2,000 or 5,000 students) and random-intercept standard deviation (5, 15 or 20) in separate experiments. The two output files are `sim_N_200_train_test.rds` and `sim_sigma_a_200_train_test.rds`.
+The full study runs 200 replications per setting. It varies sample size (1,000, 2,000 or 5,000 students) and random-intercept standard deviation (5, 15 or 20) in separate experiments. Practically, one needs to manually change the value of both parameters to produce different outcomes. Based on the current build of the code, the two output files created are two `.rds` files, namely `sim_N_200_train_test.rds` and `sim_sigma_a_200_train_test.rds`.
 
-Before running `Rscript pm2_5.R`, update the final plotting example to read `sim_N_200_train_test.rds`. The current example looks for `sim_N_200_test.rds`.
+Before running `Rscript pm2_5.R`, update the final plotting example to read the `.rds` file generated above. The current example looks for `sim_N_200_test.rds`.
 
 Results include empirical calibration, mean quantile check loss and variable-selection rates. Calibration is the fraction of responses at or below the estimated quantile. For example, at `tau = 0.90`, the target fraction is 0.90. See plots for an example of test check loss and test calibration under different settings considered.
-
-**Interpreting the test split.** The default split assigns 80% of students to training and 20% to testing. Stan fits each split using that split's observed outcomes, and QRSubsets repeats subset selection on the test split. The rqPen coefficients come from training, but its test predictions use student intercepts estimated from test outcomes. These details matter when interpreting the reported test metrics.
