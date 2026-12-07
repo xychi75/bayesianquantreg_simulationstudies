@@ -1,4 +1,5 @@
 # Grade-specific quantile regression simulation
+This repository contains the code used for the simulation study in the aforementioned paper. I would like to thank Dr. Joe Feldman for his invitation to this project. 
 
 `pm2_5.R` compares four methods for estimating student-specific outcome quantiles across grades. The script generates synthetic data with one random intercept per student and grade-specific effects on the mean and residual variance. Because the generating parameters are known, each estimator can be compared with the true conditional quantiles.
 
